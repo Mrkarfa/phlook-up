@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Look up Indian mobile numbers — get carrier, location, country, and more. A Truecaller-like phone number lookup tool.">
+    <title>📱 Phone Lookup — Indian Number Info Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
+</head>
+<body>
+
+    <!-- Animated background -->
+    <div class="bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="icon">📱</div>
+            <h1>Phone Lookup</h1>
+            <p>Enter any Indian mobile number to instantly find carrier, location, and more.</p>
+        </header>
+
+        <!-- Search Card -->
+        <section class="search-card">
+            <form class="search-form" id="searchForm" autocomplete="off">
+                <div class="input-wrapper">
+                    <span class="prefix">+91</span>
+                    <input
+                        type="text"
+                        class="search-input"
+                        id="searchInput"
+                        placeholder="Enter mobile number"
+                        maxlength="15"
+                        autofocus
+                    >
+                </div>
+                <button type="submit" class="search-btn" id="searchBtn">
+                    <span class="btn-text">🔍 &nbsp;Search Number</span>
+                    <div class="spinner"></div>
+                </button>
+            </form>
+        </section>
+
+        <!-- Result Card -->
+        <section class="result-card" id="resultCard">
+            <div class="result-inner">
+                <div class="result-header">
+                    <div class="badge">✅ Found</div>
+                    <h3>Number Details</h3>
+                </div>
+                <div class="result-grid">
+                    <div class="result-row">
+                        <div class="row-icon">📞</div>
+                        <div class="row-content">
+                            <div class="row-label">Phone Number</div>
+                            <div class="row-value" id="resNumber">—</div>
+                        </div>
+                    </div>
+                    <div class="result-row">
+                        <div class="row-icon">🌍</div>
+                        <div class="row-content">
+                            <div class="row-label">Country</div>
+                            <div class="row-value" id="resCountry">—</div>
+                        </div>
+                    </div>
+                    <div class="result-row">
+                        <div class="row-icon">👤</div>
+                        <div class="row-content">
+                            <div class="row-label">Registered Name</div>
+                            <div class="row-value" id="resName">—</div>
+                        </div>
+                    </div>
+                    <div class="result-row">
+                        <div class="row-icon">📡</div>
+                        <div class="row-content">
+                            <div class="row-label">Carrier / Operator</div>
+                            <div class="row-value" id="resCarrier">—</div>
+                        </div>
+                    </div>
+                    <div class="result-row">
+                        <div class="row-icon">📍</div>
+                        <div class="row-content">
+                            <div class="row-label">Location (SIM)</div>
+                            <div class="row-value" id="resLocation">—</div>
+                        </div>
+                    </div>
+                    <div class="result-row">
+                        <div class="row-icon">🕐</div>
+                        <div class="row-content">
+                            <div class="row-label">Timezone</div>
+                            <div class="row-value" id="resTimezone">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Card -->
+        <section class="error-card" id="errorCard">
+            <div class="error-inner">
+                <div class="error-icon">⚠️</div>
+                <div class="error-text" id="errorText">Something went wrong.</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span>Powered by Google's libphonenumber &nbsp;·&nbsp; Built with Flask</span>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

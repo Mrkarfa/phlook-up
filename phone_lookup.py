@@ -13,6 +13,7 @@ import json
 import os
 import subprocess
 import shutil
+from circle_data import get_circle
 
 
 # ──────────────────────────────────────────────
@@ -74,6 +75,13 @@ def get_phone_info(parsed_number: phonenumbers.PhoneNumber) -> dict:
 
     # Geographic description (e.g. "Delhi", "Mumbai", "Karnataka")
     location = geocoder.description_for_number(parsed_number, "en") or "Unknown"
+
+    # If geocoder returns generic "India", use telecom circle prefix lookup
+    if location.lower() in ("india", "unknown", ""):
+        national_number = str(parsed_number.national_number)
+        circle = get_circle(national_number)
+        if circle:
+            location = circle
 
     # Timezone(s)
     tz_list = timezone.time_zones_for_number(parsed_number)
